@@ -1,0 +1,17 @@
+.git
+.gitignore
+node_modules
+dist
+dist-ssr
+.venv
+venv
+backend
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+.vscode
+.idea
+README.md
+workflow_diagram.png

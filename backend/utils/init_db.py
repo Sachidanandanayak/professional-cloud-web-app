@@ -5,6 +5,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from app.database import SessionLocal
+from app.repositories import user_repo
 from app.schemas.domain import UserCreate, DeploymentCreate
 from app.services.auth import AuthService
 from app.services import deployment_service
@@ -20,15 +21,15 @@ def init_mock_data():
             password="password123",
             role="admin"
         )
-        try:
+        user = user_repo.get_by_email(db, user_in.email)
+        if not user:
             user = AuthService.register_user(db, user_in)
             user.is_verified = True
             db.commit()
+            db.refresh(user)
             print(f"User created: {user.email}")
-        except Exception as e:
-            print("User might already exist.")
-            user = db.query(AuthService).first() # just fallback
-            pass
+        else:
+            print(f"User already exists: {user.email}")
 
         print("Creating mock deployment...")
         if user:
