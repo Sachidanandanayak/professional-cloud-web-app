@@ -149,14 +149,14 @@ export default function DeploymentPipeline() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-bold text-white mb-1">Deployment Pipeline</h1>
-          <p className="text-muted">Live CI/CD workflow for project: {deployment ? deployment.project_name : 'api-gateway'}</p>
+          <p className="text-muted">Simulated CI/CD workflow for project: {deployment ? deployment.project_name : 'api-gateway'}</p>
         </div>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={scrollToLogs}>View Logs</Button>
+          <Button variant="outline" onClick={scrollToLogs}>View Simulated Logs</Button>
           {buildStatus === 'running' ? (
-             <Button variant="danger" onClick={handleCancel}>Cancel Build</Button>
+             <Button variant="danger" onClick={handleCancel} title="Demo control: cancels client-side simulation only">Cancel Simulation</Button>
           ) : (
-             <Button variant="outline" disabled>Build Cancelled</Button>
+             <Button variant="outline" disabled>Simulation Cancelled</Button>
           )}
         </div>
       </div>
@@ -165,7 +165,7 @@ export default function DeploymentPipeline() {
         <CardHeader className="border-b border-border/30 pb-6">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-xl">Production Release {deployment ? `v${deployment.version}` : 'v2.4.1'}</CardTitle>
+              <CardTitle className="text-xl">Production Release {deployment ? `v${deployment.version}` : 'v2.4.1'} (Simulated Pipeline)</CardTitle>
               <div className="flex items-center gap-4 mt-2">
                 <span className="text-sm text-muted flex items-center">
                   <GitCommit className="w-4 h-4 mr-1" />
@@ -175,14 +175,15 @@ export default function DeploymentPipeline() {
                   Triggered by <img src="https://github.com/shadcn.png" className="w-5 h-5 rounded-full mx-2" alt="avatar"/> John Doe
                 </span>
               </div>
+              <p className="text-xs text-muted mt-2">Demo preview: pipeline stages and terminal logs are simulated client-side; Cancel Simulation only updates this demo view.</p>
             </div>
             {buildStatus === 'running' ? (
               <Badge variant="warning" className="px-3 py-1 text-sm bg-warning/20">
-                In Progress (Build)
+                Simulated Build (In Progress)
               </Badge>
             ) : (
               <Badge variant="danger" className="px-3 py-1 text-sm bg-danger/20">
-                Cancelled
+                Simulation Cancelled
               </Badge>
             )}
           </div>
@@ -209,7 +210,7 @@ export default function DeploymentPipeline() {
             <span className="w-2 h-2 rounded-full bg-danger mr-2"></span>
             <span className="w-2 h-2 rounded-full bg-warning mr-2"></span>
             <span className="w-2 h-2 rounded-full bg-success mr-4"></span>
-            build.log
+            build.log (Simulated Output)
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6 font-mono text-sm h-64 overflow-y-auto">

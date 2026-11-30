@@ -9,7 +9,7 @@ RUN npm ci --silent
 COPY . .
 
 # Pass the API URL at build time via Docker build-arg
-ARG VITE_API_URL=http://localhost:8000/api
+ARG VITE_API_URL=/api
 ENV VITE_API_URL=${VITE_API_URL}
 
 RUN npm run build

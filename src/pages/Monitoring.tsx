@@ -62,13 +62,13 @@ export default function Monitoring() {
     <DashboardLayout>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-1">Real-time Monitoring</h1>
-          <p className="text-muted">Live metrics across your infrastructure cluster</p>
+          <h1 className="text-3xl font-bold text-white mb-1">Simulated Monitoring</h1>
+          <p className="text-muted">Simulated client-side metrics across a demo infrastructure cluster</p>
         </div>
         <div className="flex gap-3">
           <Badge variant={currentCpu > 80 ? "danger" : currentCpu > 60 ? "warning" : "success"} className="px-3 py-1.5 text-sm">
             <Activity className="w-4 h-4 mr-2" />
-            Cluster Health: {currentCpu > 80 ? 'Critical' : currentCpu > 60 ? 'Warning' : 'Healthy'}
+            Simulated Cluster Health: {currentCpu > 80 ? 'Critical' : currentCpu > 60 ? 'Warning' : 'Healthy'}
           </Badge>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function Monitoring() {
             <div className="flex items-center justify-between">
               <CardTitle className="text-lg flex items-center">
                 <Cpu className="w-5 h-5 mr-2 text-primary" />
-                CPU Usage
+                Simulated CPU Usage
               </CardTitle>
               <span className="text-2xl font-bold">{Math.round(currentCpu)}%</span>
             </div>
@@ -116,7 +116,7 @@ export default function Monitoring() {
             <div className="flex items-center justify-between">
               <CardTitle className="text-lg flex items-center">
                 <Database className="w-5 h-5 mr-2 text-secondary" />
-                Memory Usage
+                Simulated Memory Usage
               </CardTitle>
               <span className="text-2xl font-bold">{Math.round(currentRam)}%</span>
             </div>
@@ -159,7 +159,7 @@ export default function Monitoring() {
             <div className="flex items-center justify-between">
               <CardTitle className="text-lg flex items-center">
                 <Wifi className="w-5 h-5 mr-2 text-accent" />
-                Network Traffic
+                Simulated Network Traffic
               </CardTitle>
               <span className="text-2xl font-bold">{Math.round(networkData[networkData.length - 1].value)} <span className="text-sm font-normal text-muted">Mbps</span></span>
             </div>
