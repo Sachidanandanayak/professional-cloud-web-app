@@ -163,6 +163,10 @@ All commands in this section assume your working directory is the **repository r
    ```
    Edit `.env` to replace placeholder/dev values before non-local use:
    ```env
+   FRONTEND_PORT=3000
+   API_PORT=8000
+   MYSQL_HOST_PORT=3307
+
    SECRET_KEY=<your-random-secret-key>
    JWT_SECRET=<your-random-jwt-secret>
    DB_ROOT_PASSWORD=<your-mysql-root-password>
@@ -171,19 +175,24 @@ All commands in this section assume your working directory is the **repository r
    VITE_API_URL=/api
    ```
 
+   If any default host port (`3000`, `8000`, `3307`) is already in use, override `FRONTEND_PORT`, `API_PORT`, or `MYSQL_HOST_PORT` in `.env` (or pass them for the session in PowerShell; update `CORS_ORIGINS` as well if accessing the API directly across origins):
+   ```powershell
+   $env:FRONTEND_PORT=3100; $env:API_PORT=8100; $env:MYSQL_HOST_PORT=3317; docker compose up -d --build
+   ```
+
 2. **Build and start the full stack** (`db`, `api`, `frontend`):
    ```powershell
    docker compose up -d --build
    docker compose ps
    ```
-   `api` waits for `db` healthcheck (`mysqladmin ping`), runs `alembic upgrade head`, and starts Uvicorn on port `8000`. `frontend` waits for `api` healthcheck (`/health`) and serves Nginx on port `3000`.
+   `api` waits for `db` healthcheck (`mysqladmin ping`), runs `alembic upgrade head`, and starts Uvicorn on container port `8000` (host `API_PORT`, default `8000`). `frontend` waits for `api` healthcheck (`/health`) and serves Nginx on container port `80` (host `FRONTEND_PORT`, default `3000`).
 
-3. **Verify URLs:**
-   - **Frontend App (via Nginx):** `http://localhost:3000`
+3. **Verify URLs (with default ports):**
+   - **Frontend App (via Nginx):** `http://localhost:3000` (or `http://localhost:<FRONTEND_PORT>`)
    - **Health Endpoint:** `http://localhost:3000/health` or `http://localhost:8000/health`
    - **Swagger UI:** `http://localhost:8000/docs`
    - **API Base Prefix:** `http://localhost:3000/api` (proxied) or `http://localhost:8000/api` (direct)
-   - **MySQL Host Port:** `localhost:3307`
+   - **MySQL Host Port:** `localhost:3307` (or `localhost:<MYSQL_HOST_PORT>`)
 
 4. **Stop containers (preserves `mysql_data` volume):**
    ```powershell
